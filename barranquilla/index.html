@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emprende con IA · Barranquilla · Guía del equipo</title>
+<style>
+  :root{
+    --bg:#18004C; --bg2:#22086a; --navy:#07104D; --yellow:#FFD02F; --blue:#3B86D4;
+    --sky:#C9DAFF; --ice:#EAF1FF; --white:#fff; --pink:#E15DC5; --cyan:#31DEE8;
+    --muted:#5b6478; --ok:#1d9a6c;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);line-height:1.5;font-size:17px}
+  a{color:var(--yellow)}
+  header.top{padding:22px 28px 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .brand{font-weight:800;font-size:26px;letter-spacing:.3px}
+  .brand span{color:var(--yellow)}
+  .team-pill{margin-left:auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;font-size:14px}
+  nav{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 28px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.12)}
+  nav button{font:inherit;font-size:15px;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--white);padding:8px 14px;border-radius:999px;cursor:pointer}
+  nav button:hover{border-color:var(--yellow)}
+  nav button.active{background:var(--yellow);color:var(--navy);border-color:var(--yellow);font-weight:700}
+  main{max-width:1120px;margin:0 auto;padding:28px 28px 140px}
+  section.tab{display:none}
+  section.tab.active{display:block}
+  h1{font-size:40px;line-height:1.15;margin:6px 0 8px}
+  h2{font-size:28px;margin:34px 0 10px}
+  h3{font-size:20px;margin:0 0 6px}
+  .lead{font-size:19px;color:var(--sky);max-width:800px}
+  .kicker{color:var(--yellow);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .card{background:var(--white);color:var(--navy);border-radius:var(--r);padding:20px}
+  .card.ice{background:var(--ice)}
+  .card.dark{background:var(--bg2);color:var(--white);border:1px solid rgba(255,255,255,.15)}
+  .card p{margin:6px 0}
+  .card .muted{color:var(--muted);font-size:15px}
+  .badge{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--yellow);color:var(--navy);font-weight:900;font-size:22px;margin-bottom:10px}
+  .badge.blue{background:var(--blue);color:#fff}
+  .tag{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:700;font-size:13px;border-radius:6px;padding:2px 8px}
+  .tag.blue{background:var(--blue);color:#fff}
+  .tag.ghost{background:rgba(255,255,255,.12);color:var(--white)}
+  table.agenda{width:100%;border-collapse:collapse;background:var(--white);color:var(--navy);border-radius:var(--r);overflow:hidden}
+  table.agenda th,table.agenda td{padding:11px 14px;text-align:left;border-bottom:1px solid #e3e8f4;vertical-align:top}
+  table.agenda th{background:var(--ice);font-size:14px;text-transform:uppercase;letter-spacing:.5px}
+  table.agenda td.t{font-weight:700;white-space:nowrap}
+  label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+  label small{font-weight:400;color:var(--muted)}
+  input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid #c8d2e8;color:var(--navy);background:#fff}
+  textarea{min-height:78px;resize:vertical}
+  input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,134,212,.2)}
+  .btn{font:inherit;font-size:15px;font-weight:700;border:none;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--yellow);color:var(--navy)}
+  .btn.blue{background:var(--blue);color:#fff}
+  .btn.ghost{background:transparent;border:1.5px solid currentColor}
+  .btn:active{transform:translateY(1px)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  pre.prompt{white-space:pre-wrap;word-wrap:break-word;background:#0f1640;color:#eef3ff;border-radius:12px;padding:16px 18px;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.55;margin:10px 0}
+  pre.prompt .ph{background:rgba(255,208,47,.25);color:var(--yellow);border-radius:4px;padding:0 3px}
+  .formula{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+  .formula .piece{flex:1 1 170px;border-radius:12px;padding:16px;color:var(--navy)}
+  .formula .piece b{display:block;font-size:20px}
+  .formula .plus{align-self:center;font-size:26px;font-weight:900;color:var(--yellow)}
+  .p1{background:#FFD02F}.p2{background:#C9DAFF}.p3{background:#ffffff}.p4{background:#9fd8f0}.p5{background:#f3c3ea}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.vs{grid-template-columns:1fr}}
+  .bad{border-top:6px solid #e45c5c}.good{border-top:6px solid var(--ok)}
+  .genia{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  @media(max-width:900px){.genia{grid-template-columns:1fr 1fr}}
+  .genia .ph{background:var(--white);color:var(--navy);border-radius:var(--r);padding:16px}
+  .genia .L{font-size:54px;font-weight:900;line-height:1;color:var(--blue)}
+  .genia .ph:nth-child(odd) .L{color:#d9a800}
+  .genia .ph h3{font-size:17px;margin:6px 0}
+  .genia .ph p{font-size:14.5px;margin:4px 0}
+  .mission{background:var(--white);color:var(--navy);border-radius:18px;padding:24px;margin:22px 0}
+  .mission-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+  .mission-head .L{width:64px;height:64px;border-radius:16px;background:var(--bg);color:var(--yellow);font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .mission-head h2{margin:0;font-size:26px}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps>li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-top:1px dashed #d7deee}
+  .steps>li:before{content:counter(s);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--ice);color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center}
+  .who{display:inline-block;font-size:12.5px;font-weight:700;background:var(--ice);color:var(--navy);border-radius:6px;padding:1px 7px;margin-right:6px}
+  .check{background:#fff7d6;border-radius:12px;padding:12px 16px;margin:10px 0;color:#5a4500}
+  .check b{color:#3d2f00}
+  .copybar{display:flex;justify-content:flex-end;margin-top:-4px}
+  .canvas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:860px){.canvas{grid-template-columns:1fr}}
+  .canvas .cell{background:var(--white);color:var(--navy);border-radius:var(--r);padding:16px}
+  .canvas .cell h3{display:flex;gap:8px;align-items:center}
+  .canvas .cell .n{width:28px;height:28px;border-radius:50%;background:var(--yellow);display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+  .canvas textarea{min-height:110px}
+  .rules{counter-reset:r}
+  .note{font-size:14px;color:var(--sky)}
+  .saved{font-size:13px;color:var(--cyan);opacity:0;transition:opacity .3s}
+  .saved.on{opacity:1}
+  /* timer */
+  #timer{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--white);color:var(--navy);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:12px 14px;width:230px}
+  #timer .tt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);display:flex;justify-content:space-between}
+  #timer .clock{font-size:42px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;margin:2px 0}
+  #timer .presets{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
+  #timer .presets button{font:inherit;font-size:12px;border:1px solid #c8d2e8;background:#fff;border-radius:6px;padding:3px 7px;cursor:pointer;color:var(--navy)}
+  #timer .ctrl{display:flex;gap:6px}
+  #timer .ctrl button{flex:1;padding:7px 4px;font-size:14px}
+  #timer.done{animation:flash 1s infinite}
+  #timer.min .body{display:none}
+  @keyframes flash{50%{background:var(--yellow)}}
+  /* presentation mode */
+  #present{position:fixed;inset:0;background:var(--bg);z-index:100;display:none;overflow:auto;padding:40px 56px}
+  #present.on{display:block}
+  #present h1{font-size:54px;color:var(--yellow);margin:0}
+  #present .slogan{font-size:24px;color:var(--sky);margin:4px 0 26px}
+  #present .canvas .cell{font-size:20px}
+  #present .canvas .cell p{white-space:pre-wrap;margin:6px 0 0}
+  #present .close{position:fixed;top:18px;right:22px}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--yellow);color:var(--navy);font-weight:700;padding:10px 18px;border-radius:10px;z-index:200;opacity:0;transition:opacity .25s;pointer-events:none}
+  .toast.on{opacity:1}
+  .layer{display:flex;gap:14px;align-items:flex-start;background:var(--white);color:var(--navy);border-radius:var(--r);padding:16px}
+  .layer .badge{flex:0 0 44px;margin:0}
+  footer{color:var(--sky);font-size:13px;text-align:center;margin-top:40px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">Emprende <span>con IA</span></div>
+  <div class="note">Taller para 9°, 10° y 11° · Barranquilla · Metodología GENIA</div>
+  <div class="team-pill" id="teamPill">Equipo: sin nombre</div>
+</header>
+
+<nav id="nav">
+  <button data-tab="inicio" class="active">1. Inicio</button>
+  <button data-tab="prompt">2. Buen prompt</button>
+  <button data-tab="contexto">3. Contexto</button>
+  <button data-tab="genia">4. GENIA</button>
+  <button data-tab="misiones">5. Misiones</button>
+  <button data-tab="lienzo">6. Lienzo</button>
+  <button data-tab="pitch">7. Pitch</button>
+  <button data-tab="reglas">8. Reglas</button>
+</nav>
+
+<main>
+
+<!-- ===================== INICIO ===================== -->
+<section class="tab active" id="inicio">
+  <div class="kicker">Su reto de hoy</div>
+  <h1>Convertir un problema real en una idea de negocio, usando la IA como socia</h1>
+  <p class="lead">En 2 horas su equipo va a elegir un problema de su entorno, entenderlo, inventar una solución, probarla con un "cliente" simulado y presentarla a la clase en 1 minuto. La IA les ayuda, pero las decisiones son del equipo.</p>
+
+  <h2>Así va el taller</h2>
+  <table class="agenda">
+    <tr><th>Tiempo</th><th>Momento</th><th>GENIA</th><th>Qué hacen</th></tr>
+    <tr><td class="t">15 min</td><td>Inspiración y ¿qué te molesta?</td><td><span class="tag">G</span></td><td>Casos reales. Cada uno escribe 3 problemas; el equipo elige uno y reparte roles.</td></tr>
+    <tr><td class="t">15 min</td><td>Cómo hablarle a la IA</td><td><span class="tag ghost">—</span></td><td>Buen prompt + contexto. Llenan la ficha de contexto del equipo.</td></tr>
+    <tr><td class="t">15 min</td><td>Misión 1: Explorar</td><td><span class="tag blue">E</span></td><td>Entender a quién afecta el problema y por qué pasa.</td></tr>
+    <tr><td class="t">15 min</td><td>Misión 2: Nuevas ideas</td><td><span class="tag">N</span></td><td>Muchas ideas, con y sin IA. Elegir una.</td></tr>
+    <tr><td class="t">5 min</td><td>Descanso</td><td><span class="tag ghost">—</span></td><td>Pausa.</td></tr>
+    <tr><td class="t">25 min</td><td>Misión 3: Inventar y probar</td><td><span class="tag blue">I</span></td><td>Lienzo del negocio, números y entrevista a un cliente simulado.</td></tr>
+    <tr><td class="t">10 min</td><td>Misión 4: Ampliar</td><td><span class="tag">A</span></td><td>Pitch de 1 minuto y ensayo frente a un inversionista simulado.</td></tr>
+    <tr><td class="t">15 min</td><td>Pitch y ronda de inversión</td><td><span class="tag">A</span></td><td>Cada equipo presenta. Todos invierten sus 3 billetes.</td></tr>
+    <tr><td class="t">5 min</td><td>Cierre</td><td><span class="tag ghost">—</span></td><td>Lo que aprendimos y uso responsable de la IA.</td></tr>
+  </table>
+
+  <h2>Jóvenes que ya emprenden con IA</h2>
+  <p class="lead" style="font-size:16px">Todos empezaron con un problema que conocían de cerca. La IA fue su herramienta, no su idea.</p>
+  <div class="grid g3">
+    <div class="card"><span class="tag">BARRANQUILLA</span><h3 style="margin-top:8px">SmartBin</h3><p>Estudiantes de la IED Comunitaria Metropolitana crearon una plataforma: le tomas una foto al residuo y la IA te dice en qué caneca va. Segundo lugar en la Misión Internacional STEM+ Valparaíso 2026.</p><p style="color:var(--blue);font-weight:700;font-style:italic">El problema estaba en su propio colegio.</p></div>
+    <div class="card ice"><span class="tag blue">EE. UU.</span><h3 style="margin-top:8px">Cal AI</h3><p>Zach Yadegari y Henry Langmack crearon en el colegio una app que calcula las calorías con una foto del plato.</p><p style="color:var(--blue);font-weight:700;font-style:italic">Partieron de una necesidad propia.</p></div>
+    <div class="card"><span class="tag blue">EE. UU.</span><h3 style="margin-top:8px">Kindly</h3><p>A los 15 años, Gitanjali Rao creó una herramienta con IA que detecta mensajes de ciberacoso antes de enviarlos. UNICEF la desarrolla como bien público digital.</p><p style="color:var(--blue);font-weight:700;font-style:italic">Emprender también es resolver un problema social.</p></div>
+    <div class="card ice"><span class="tag blue">EE. UU.</span><h3 style="margin-top:8px">Evion</h3><p>Rudra Kunvar y Jacob Lee le preguntaron a un agricultor cómo sabía si su cultivo estaba sano. Su IA analiza fotos de drones sencillos.</p><p style="color:var(--blue);font-weight:700;font-style:italic">Hablar con el usuario da la mejor idea.</p></div>
+    <div class="card"><span class="tag">COLOMBIA</span><h3 style="margin-top:8px">Durnico</h3><p>Mateo Benavides empezó a los 13 años vendiéndoles a sus compañeros. Hoy vende snacks de frutas colombianas y usa IA para estimar la demanda.</p><p style="color:var(--blue);font-weight:700;font-style:italic">Empezar pequeño y crecer con datos.</p></div>
+  </div>
+
+  <h2>Roles del equipo</h2>
+  <p class="lead" style="font-size:16px">Cada integrante tiene un rol. El <b>operador</b> cambia en cada misión para que todos usen el computador.</p>
+  <div class="grid g4">
+    <div class="card"><div class="badge">⌨</div><h3>Operador</h3><p>Escribe los prompts y lee en voz alta lo que responde la IA.</p></div>
+    <div class="card ice"><div class="badge blue">?</div><h3>Verificador</h3><p>Duda de todo: “¿esto es cierto?, ¿pasa en nuestro barrio?”. Revisa las cuentas.</p></div>
+    <div class="card"><div class="badge">✎</div><h3>Diseñador</h3><p>Llena el lienzo, organiza las ideas y propone el nombre y el logo.</p></div>
+    <div class="card ice"><div class="badge blue">🎤</div><h3>Presentador</h3><p>Cuida el tiempo, toma nota de las decisiones y hace el pitch final.</p></div>
+  </div>
+
+  <h2>Si se va la luz o el internet</h2>
+  <div class="grid g3">
+    <div class="card ice"><h3>Seguimos en papel</h3><p>La frase del problema, las ideas, el lienzo y el pitch se pueden hacer a mano en una hoja.</p></div>
+    <div class="card ice"><h3>Un equipo con IA</h3><p>El docente pasa por los grupos y usa la IA desde su equipo o celular con los prompts de cada misión.</p></div>
+    <div class="card ice"><h3>Nada se pierde</h3><p>Si la guía ya está abierta, sigue funcionando sin internet. Descarguen el respaldo al terminar cada misión.</p></div>
+  </div>
+
+  <h2>Datos del equipo</h2>
+  <div class="card">
+    <div class="grid g2">
+      <div><label>Nombre del equipo</label><input type="text" data-k="equipo" placeholder="Ej.: Los Innovadores"></div>
+      <div><label>Integrantes y rol <small>(solo nombres de pila)</small></label><input type="text" data-k="integrantes" placeholder="Ej.: Ana (operadora), Luis (verificador)..."></div>
+    </div>
+    <label>Los 3 problemas de cada integrante <small>(escríbanlos todos aquí)</small></label>
+    <textarea data-k="lluvia" placeholder="Ej.: El bus del colegio siempre llega tarde · En el descanso se acaba la comida rápido · ..."></textarea>
+    <label>El problema que eligió el equipo</label>
+    <input type="text" data-k="problema" placeholder="Ej.: Muchos estudiantes llegan tarde porque no hay transporte seguro en la mañana">
+    <p class="muted" style="margin-top:10px">Todo lo que escriban se guarda solo en este computador. Antes de irse, usen <b>Descargar respaldo</b> en la pestaña Pitch.</p>
+  </div>
+</section>
+
+<!-- ===================== PROMPT ===================== -->
+<section class="tab" id="prompt">
+  <div class="kicker">Ingeniería de prompts</div>
+  <h1>Un buen prompt tiene 5 piezas</h1>
+  <p class="lead">La IA no lee mentes. Cuanto más clara sea la instrucción, más útil la respuesta. Usen esta fórmula:</p>
+
+  <div class="formula" style="margin-top:18px">
+    <div class="piece p1"><b>1. Rol</b>¿Quién quieres que sea la IA?<br><i>“Actúa como un experto en negocios para jóvenes”</i></div>
+    <div class="plus">+</div>
+    <div class="piece p2"><b>2. Contexto</b>¿Quiénes son, dónde, qué saben?<br><i>“Somos estudiantes de 10° en Barranquilla...”</i></div>
+    <div class="plus">+</div>
+    <div class="piece p3"><b>3. Tarea</b>¿Qué debe hacer exactamente?<br><i>“Propón 5 soluciones de bajo costo”</i></div>
+    <div class="plus">+</div>
+    <div class="piece p4"><b>4. Formato</b>¿Cómo quieres la respuesta?<br><i>“En una tabla de 3 columnas”</i></div>
+    <div class="plus">+</div>
+    <div class="piece p5"><b>5. Límites</b>Reglas y tono.<br><i>“Lenguaje sencillo, máximo 150 palabras”</i></div>
+  </div>
+
+  <h2>Prompt débil vs. prompt fuerte</h2>
+  <div class="vs">
+    <div class="card bad">
+      <span class="tag" style="background:#e45c5c;color:#fff">Débil</span>
+      <pre class="prompt">Dame ideas de negocio.</pre>
+      <p class="muted">Resultado: ideas genéricas que sirven para cualquiera… y por eso no sirven para nadie.</p>
+    </div>
+    <div class="card good">
+      <span class="tag" style="background:var(--ok);color:#fff">Fuerte</span>
+      <pre class="prompt">Actúa como un mentor de emprendimiento juvenil. Somos 4 estudiantes de grado 10 de un colegio público en Barranquilla. Notamos que en el descanso la fila de la tienda es tan larga que muchos se quedan sin comer. Propón 5 soluciones que podamos empezar con menos de $100.000. Responde en una tabla con: idea, cómo funciona, costo aproximado. Usa lenguaje sencillo.</pre>
+      <p class="muted">Resultado: ideas pensadas para su realidad, su presupuesto y su edad.</p>
+    </div>
+  </div>
+
+  <h2>Trucos que mejoran cualquier respuesta</h2>
+  <div class="grid g3">
+    <div class="card ice"><h3>Pide que te pregunte</h3><p>“Antes de responder, hazme 3 preguntas si te falta información.”</p></div>
+    <div class="card ice"><h3>Da un ejemplo</h3><p>“Quiero algo parecido a esto: …” La IA imita muy bien los ejemplos.</p></div>
+    <div class="card ice"><h3>Itera</h3><p>La primera respuesta es un borrador. Pidan: “más corto”, “más realista”, “otra opción”.</p></div>
+    <div class="card ice"><h3>Pide razones</h3><p>“Explica por qué recomiendas eso.” Así el verificador puede revisarlo.</p></div>
+    <div class="card ice"><h3>Una tarea a la vez</h3><p>Mejor 3 prompts cortos y claros que uno gigante con 10 pedidos.</p></div>
+    <div class="card ice"><h3>Pide que dude</h3><p>“¿Qué podría salir mal con esta idea?” La IA tiende a darte la razón.</p></div>
+  </div>
+
+  <h2>Constructor de prompts</h2>
+  <div class="card">
+    <div class="grid g2">
+      <div><label>1. Rol</label><input type="text" id="b_rol" placeholder="Actúa como..."></div>
+      <div><label>4. Formato</label><input type="text" id="b_formato" placeholder="En una lista / tabla / 5 puntos..."></div>
+    </div>
+    <label>2. Contexto</label><textarea id="b_contexto" placeholder="Somos... Vivimos en... El problema es..."></textarea>
+    <label>3. Tarea</label><input type="text" id="b_tarea" placeholder="Propón... / Explica... / Evalúa...">
+    <label>5. Límites y tono</label><input type="text" id="b_limites" placeholder="Lenguaje sencillo, máximo 150 palabras, si no sabes algo dilo">
+    <pre class="prompt" id="b_out"></pre>
+    <div class="row"><button class="btn" onclick="copyText(document.getElementById('b_out').innerText)">Copiar prompt</button><span class="note" style="color:var(--muted)">Pégalo en la IA con Ctrl + V</span></div>
+  </div>
+</section>
+
+<!-- ===================== CONTEXTO ===================== -->
+<section class="tab" id="contexto">
+  <div class="kicker">Ingeniería de contexto</div>
+  <h1>La IA solo sabe lo que está en la conversación</h1>
+  <p class="lead">Un prompt es <b>una</b> instrucción. El contexto es <b>todo</b> lo que la IA tiene a la vista cuando responde: lo que le contaron antes, los datos, los ejemplos y las reglas. La ingeniería de contexto es preparar esa información a propósito para que la IA trabaje como un miembro más del equipo.</p>
+
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card dark"><h3 style="color:var(--yellow)">Sin contexto</h3><p>Cada pregunta empieza de cero. La IA adivina quiénes son, dónde viven y qué necesitan. Las respuestas salen genéricas.</p></div>
+    <div class="card dark"><h3 style="color:var(--cyan)">Con contexto</h3><p>La IA ya sabe su problema, su ciudad, su presupuesto y cómo quieren que responda. Cada prompt puede ser corto y aun así preciso.</p></div>
+  </div>
+
+  <h2>Las 5 capas del contexto</h2>
+  <div class="grid" style="gap:12px">
+    <div class="layer"><div class="badge">1</div><div><h3>Quiénes somos</h3><p>Edad, grado, colegio, ciudad. Cambia lo que es realista para ustedes.</p></div></div>
+    <div class="layer"><div class="badge blue">2</div><div><h3>El problema y las personas</h3><p>Qué pasa, a quién le pasa, desde cuándo, cómo se siente.</p></div></div>
+    <div class="layer"><div class="badge">3</div><div><h3>Lo que ya sabemos</h3><p>Datos, observaciones, cosas que vieron o preguntaron. La IA no conoce su barrio: ustedes sí.</p></div></div>
+    <div class="layer"><div class="badge blue">4</div><div><h3>Límites</h3><p>Presupuesto, tiempo, materiales, lo que NO quieren.</p></div></div>
+    <div class="layer"><div class="badge">5</div><div><h3>Cómo queremos que responda</h3><p>Idioma, tono, largo, que pregunte si le falta algo y que diga cuando no sabe.</p></div></div>
+  </div>
+
+  <h2>Reglas de oro del contexto</h2>
+  <div class="grid g3">
+    <div class="card ice"><h3>Primero la ficha</h3><p>Al abrir un chat nuevo, lo primero que pegan es su ficha de contexto.</p></div>
+    <div class="card ice"><h3>Un chat por proyecto</h3><p>No mezclen temas. Si el chat se vuelve muy largo, pidan un resumen y empiecen otro con ese resumen.</p></div>
+    <div class="card ice"><h3>Actualicen</h3><p>Cuando decidan algo nuevo (la idea elegida, el precio), agréguenlo a la ficha.</p></div>
+    <div class="card ice"><h3>Más no es mejor</h3><p>Den la información que sirve para la tarea. Lo que sobra distrae a la IA.</p></div>
+    <div class="card ice"><h3>Hechos ≠ suposiciones</h3><p>Digan qué es dato comprobado y qué es una idea suya.</p></div>
+    <div class="card ice"><h3>Nada privado</h3><p>Nunca pongan apellidos, teléfonos, direcciones ni datos de otras personas.</p></div>
+  </div>
+
+  <h2>Ficha de contexto del equipo</h2>
+  <div class="card">
+    <p class="muted">Llénenla y péguenla como <b>primer mensaje</b> en la IA. Lo que escriban aquí también se usa para completar los prompts de las misiones.</p>
+    <div class="grid g2">
+      <div><label>Grado y colegio</label><input type="text" data-k="grado" placeholder="Ej.: grado 10 de la I.E. San José"></div>
+      <div><label>Ciudad o municipio</label><input type="text" data-k="lugar" placeholder="Ej.: Barranquilla, Atlántico"></div>
+    </div>
+    <label>El problema <small>(se llena desde Inicio)</small></label>
+    <input type="text" data-k="problema" placeholder="Ej.: La fila de la tienda escolar es tan larga que muchos se quedan sin comer">
+    <label>¿A quién le pasa? <small>(el cliente)</small></label>
+    <input type="text" data-k="cliente" placeholder="Ej.: estudiantes de primaria y bachillerato en el descanso de 20 min">
+    <label>Lo que ya sabemos <small>(observaciones, datos reales)</small></label>
+    <textarea data-k="sabemos" placeholder="Ej.: Hay una sola tienda; el descanso dura 20 min; la fila tarda unos 15 min"></textarea>
+    <label>Límites <small>(presupuesto, tiempo, materiales)</small></label>
+    <input type="text" data-k="limites" placeholder="Ej.: menos de $100.000, solo podemos trabajar en el colegio">
+    <label>Idea elegida <small>(la agregan después de la Misión 2)</small></label>
+    <input type="text" data-k="solucion" placeholder="Ej.: Pedidos por adelantado con un formulario y entrega en un punto rápido">
+    <pre class="prompt" id="fichaOut"></pre>
+    <button class="btn" onclick="copyText(fichaText())">Copiar ficha de contexto</button>
+  </div>
+</section>
+
+<!-- ===================== GENIA ===================== -->
+<section class="tab" id="genia">
+  <div class="kicker">Metodología</div>
+  <h1>GENIA: resolver problemas reales con IA</h1>
+  <p class="lead">GENIA es un proceso de 5 fases inspirado en el pensamiento de diseño y el método científico. Parte de entender a las personas y usa la IA para ir más lejos y más rápido. Cada misión del taller corresponde a una fase.</p>
+
+  <div class="genia" style="margin-top:22px">
+    <div class="ph"><div class="L">G</div><h3>Gestión del reto</h3><p><b>Pregunta:</b> ¿Qué problema vamos a resolver y cómo nos organizamos?</p><p><b>Con IA:</b> preparar la ficha de contexto.</p><p><b>Producto:</b> reto elegido y roles.</p></div>
+    <div class="ph"><div class="L">E</div><h3>Exploración</h3><p><b>Pregunta:</b> ¿A quién le duele y por qué pasa?</p><p><b>Con IA:</b> causas posibles y preguntas para investigar.</p><p><b>Producto:</b> el problema en una frase.</p></div>
+    <div class="ph"><div class="L">N</div><h3>Nuevas ideas</h3><p><b>Pregunta:</b> ¿De cuántas formas podríamos resolverlo?</p><p><b>Con IA:</b> ampliar y evaluar las ideas.</p><p><b>Producto:</b> la idea elegida.</p></div>
+    <div class="ph"><div class="L">I</div><h3>Invención</h3><p><b>Pregunta:</b> ¿Cómo sería y funcionaría de verdad?</p><p><b>Con IA:</b> lienzo, números y cliente simulado.</p><p><b>Producto:</b> prototipo y lienzo.</p></div>
+    <div class="ph"><div class="L">A</div><h3>Amplía e implementa</h3><p><b>Pregunta:</b> ¿Cómo la llevamos al mundo?</p><p><b>Con IA:</b> mejorar el pitch y pensar cómo crecer.</p><p><b>Producto:</b> pitch de 1 minuto.</p></div>
+  </div>
+
+  <h2>Lo que nunca cambia en GENIA</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Las personas primero</h3><p>La solución nace de entender a quien tiene el problema, no de la tecnología.</p></div>
+    <div class="card"><h3>La IA amplifica, ustedes deciden</h3><p>La IA propone; el equipo verifica, elige y se hace responsable.</p></div>
+    <div class="card"><h3>Probar rápido</h3><p>Mejor una idea sencilla probada que una idea perfecta en la cabeza.</p></div>
+  </div>
+</section>
+
+<!-- ===================== MISIONES ===================== -->
+<section class="tab" id="misiones">
+  <div class="kicker">Misiones</div>
+  <h1>4 misiones, 4 fases de GENIA</h1>
+  <p class="lead">Los textos <span style="background:rgba(255,208,47,.25);color:var(--yellow);padding:0 4px;border-radius:4px">resaltados</span> se llenan solos con su ficha de contexto. Si aparecen entre corchetes, completen la ficha o escríbanlos antes de pegar. Usen el cronómetro de abajo a la derecha.</p>
+  <div id="missionList"></div>
+</section>
+
+<!-- ===================== LIENZO ===================== -->
+<section class="tab" id="lienzo">
+  <div class="kicker">Fase I · Invención</div>
+  <h1>Lienzo del negocio</h1>
+  <p class="lead">Seis bloques que resumen toda la idea. Llénenlo durante la Misión 3 y úsenlo en el pitch con el botón <b>Modo presentación</b>.</p>
+  <div class="row" style="margin:12px 0 18px">
+    <div style="flex:1 1 260px"><label style="color:#fff">Nombre del emprendimiento</label><input type="text" data-k="nombre" placeholder="Ej.: FilaCero"></div>
+    <div style="flex:2 1 360px"><label style="color:#fff">Slogan</label><input type="text" data-k="slogan" placeholder="Ej.: Tu comida lista antes de que suene el timbre"></div>
+  </div>
+  <div class="canvas">
+    <div class="cell"><h3><span class="n">1</span>Problema</h3><p class="muted">¿Qué duele y a quién?</p><textarea data-k="c_problema"></textarea></div>
+    <div class="cell"><h3><span class="n">2</span>Cliente</h3><p class="muted">¿Quién lo usaría o pagaría? Sean específicos.</p><textarea data-k="c_cliente"></textarea></div>
+    <div class="cell"><h3><span class="n">3</span>Solución</h3><p class="muted">¿Qué ofrecemos y cómo funciona?</p><textarea data-k="c_solucion"></textarea></div>
+    <div class="cell"><h3><span class="n">4</span>Cómo ganamos dinero</h3><p class="muted">Precio, costo por unidad, quién paga.</p><textarea data-k="c_dinero"></textarea></div>
+    <div class="cell"><h3><span class="n">5</span>Qué nos hace diferentes</h3><p class="muted">¿Por qué nosotros y no otra opción?</p><textarea data-k="c_diferente"></textarea></div>
+    <div class="cell"><h3><span class="n">6</span>Lo que aprendimos al probar</h3><p class="muted">¿Qué cambió después del cliente simulado?</p><textarea data-k="c_prueba"></textarea></div>
+  </div>
+  <div class="row" style="margin-top:18px"><button class="btn" onclick="openPresent()">Modo presentación</button></div>
+</section>
+
+<!-- ===================== PITCH ===================== -->
+<section class="tab" id="pitch">
+  <div class="kicker">Fase A · Amplía</div>
+  <h1>Pitch de 1 minuto</h1>
+  <p class="lead">Un pitch es una presentación corta para convencer. Sigan esta estructura y practiquen con el cronómetro hasta que dure 60 segundos.</p>
+  <div class="card">
+    <label>1. Gancho <small>(una pregunta o dato que despierte interés · 5 s)</small></label><input type="text" data-k="p_gancho" placeholder="¿Cuántos de ustedes se han quedado sin comer en el descanso?">
+    <label>2. Problema <small>(10 s)</small></label><input type="text" data-k="p_problema">
+    <label>3. Solución <small>(15 s)</small></label><input type="text" data-k="p_solucion">
+    <label>4. Cliente y cómo ganamos dinero <small>(15 s)</small></label><input type="text" data-k="p_dinero">
+    <label>5. Por qué nosotros / qué aprendimos al probar <small>(10 s)</small></label><input type="text" data-k="p_nosotros">
+    <label>6. Cierre: ¿qué le piden a la clase? <small>(5 s)</small></label><input type="text" data-k="p_cierre" placeholder="Inviertan en nosotros y ayúdennos a probarlo la próxima semana">
+    <pre class="prompt" id="pitchOut"></pre>
+    <div class="row">
+      <button class="btn" onclick="copyText(pitchText())">Copiar pitch</button>
+      <button class="btn blue" onclick="setTimer(60,true)">Ensayar con 60 s</button>
+    </div>
+  </div>
+
+  <h2>Ronda de inversión</h2>
+  <div class="grid g3">
+    <div class="card ice"><h3>3 billetes</h3><p>Cada estudiante recibe 3 billetes (de papel o imaginarios) para invertir.</p></div>
+    <div class="card ice"><h3>No en su equipo</h3><p>Pueden repartirlos como quieran, pero nunca en su propio proyecto.</p></div>
+    <div class="card ice"><h3>Inviertan con criterio</h3><p>¿Resuelve un problema real? ¿Lo probaron? ¿Es posible hacerlo?</p></div>
+  </div>
+
+  <h2>Guardar su trabajo</h2>
+  <div class="card">
+    <p>Descarguen un archivo con todo lo que hicieron hoy: ficha, misiones, lienzo y pitch.</p>
+    <div class="row">
+      <button class="btn" onclick="downloadBackup()">Descargar respaldo (.txt)</button>
+      <button class="btn ghost" onclick="resetAll()">Borrar todo (nuevo equipo)</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== REGLAS ===================== -->
+<section class="tab" id="reglas">
+  <div class="kicker">Uso responsable</div>
+  <h1>Reglas para trabajar con IA</h1>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><div class="badge">1</div><h3>Verifica</h3><p>La IA puede inventar datos con total seguridad. Todo número, nombre o dato importante se comprueba.</p></div>
+    <div class="card ice"><div class="badge blue">2</div><h3>Protege los datos</h3><p>Nada de apellidos, teléfonos, direcciones, fotos ni información de otras personas.</p></div>
+    <div class="card"><div class="badge">3</div><h3>La idea es tuya</h3><p>La IA ayuda, pero el equipo decide y responde por el resultado. Cuenten qué parte hicieron con IA.</p></div>
+    <div class="card ice"><div class="badge blue">4</div><h3>Ojo con los sesgos</h3><p>La IA aprendió de internet y puede repetir estereotipos. Pregúntense: ¿a quién deja por fuera esta idea?</p></div>
+    <div class="card"><div class="badge">5</div><h3>Respeto</h3><p>No usen la IA para burlarse, engañar o hacer daño a nadie.</p></div>
+    <div class="card ice"><div class="badge blue">6</div><h3>Piensa primero</h3><p>Antes de preguntarle a la IA, piensen ustedes. Sus ideas propias valen y la IA las mejora.</p></div>
+  </div>
+
+  <h2>Lista del verificador</h2>
+  <div class="card">
+    <p>Antes de aceptar una respuesta de la IA, pregúntense:</p>
+    <ul>
+      <li>¿Esto pasa de verdad en nuestro colegio o barrio, o es algo general?</li>
+      <li>¿Los números tienen sentido? (Revísenlos con la calculadora)</li>
+      <li>¿Hay algún dato, nombre o cifra que deberíamos comprobar en otra fuente?</li>
+      <li>¿La IA nos está dando la razón solo por darla?</li>
+      <li>¿Podemos hacer esto con nuestra edad, tiempo y presupuesto?</li>
+    </ul>
+  </div>
+</section>
+
+<footer>Emprende con IA · Barranquilla · Taller de emprendimiento para 9°, 10° y 11° · Metodología GENIA<br><a href="../">Volver al inicio</a></footer>
+</main>
+
+<!-- Timer -->
+<div id="timer">
+  <div class="tt"><span id="tLabel">Cronómetro</span><span style="cursor:pointer" onclick="document.getElementById('timer').classList.toggle('min')" title="Minimizar">▾</span></div>
+  <div class="clock" id="tClock">10:00</div>
+  <div class="body">
+    <div class="presets">
+      <button onclick="setTimer(60)">1′</button><button onclick="setTimer(300)">5′</button><button onclick="setTimer(600)">10′</button><button onclick="setTimer(900)">15′</button><button onclick="setTimer(1500)">25′</button>
+    </div>
+    <div class="ctrl"><button class="btn" id="tStart" onclick="toggleTimer()">Iniciar</button><button class="btn ghost" onclick="setTimer(lastSet)">Reiniciar</button></div>
+  </div>
+</div>
+
+<!-- Presentation -->
+<div id="present">
+  <button class="btn close" onclick="closePresent()">Cerrar ✕</button>
+  <h1 id="prName"></h1>
+  <div class="slogan" id="prSlogan"></div>
+  <div class="canvas" id="prCanvas"></div>
+</div>
+
+<div class="toast" id="toast">Copiado</div>
+
+<script>
+/* ---------- storage (safe) ---------- */
+const KEY='emprendeIA_barranquilla_v2';
+let S={};
+function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+load();
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function showTab(id){
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
+  document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('active',s.id===id));
+  window.scrollTo({top:0});
+  refreshAll();
+}
+
+/* ---------- helpers ---------- */
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function v(k){return (S[k]||'').trim()}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg||'Copiado';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1400)}
+function copyText(txt){
+  const done=()=>toast('Copiado. Pégalo en la IA con Ctrl + V');
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,()=>fallbackCopy(txt,done))}else{fallbackCopy(txt,done)}
+}
+function fallbackCopy(txt,cb){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);cb()}
+
+/* ---------- bound fields ---------- */
+function bindFields(){
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    const k=el.dataset.k;
+    if(S[k]!==undefined) el.value=S[k];
+    el.addEventListener('input',()=>{
+      S[k]=el.value;save();
+      document.querySelectorAll('[data-k="'+k+'"]').forEach(o=>{if(o!==el)o.value=el.value});
+      refreshAll();
+    });
+  });
+}
+
+/* ---------- ficha de contexto ---------- */
+function f(k,ph){return v(k)||'['+ph+']'}
+function fichaText(){
+  return `CONTEXTO DE NUESTRO EQUIPO (tenlo en cuenta en todas tus respuestas)
+- Quiénes somos: estudiantes de ${f('grado','grado y colegio')}${v('equipo')?', equipo "'+v('equipo')+'"':''}. Estamos en un taller de emprendimiento.
+- Dónde: ${f('lugar','ciudad o municipio')}, Colombia.
+- Problema: ${f('problema','problema elegido')}
+- A quién le pasa: ${f('cliente','personas afectadas')}
+- Lo que ya sabemos: ${f('sabemos','observaciones o datos reales')}
+- Límites: ${f('limites','presupuesto, tiempo, materiales')}
+- Idea elegida: ${v('solucion')||'todavía no la hemos elegido'}
+- Cómo queremos que respondas: en español, con lenguaje sencillo y respuestas cortas. Si te falta información, pregúntanos. Si no estás seguro de un dato, dilo.
+
+Responde solo "Listo, entendí su contexto" y espera nuestra primera pregunta.`;
+}
+function highlight(txt){
+  return esc(txt).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>');
+}
+
+/* ---------- prompt builder ---------- */
+['b_rol','b_contexto','b_tarea','b_formato','b_limites'].forEach(id=>{
+  const el=document.getElementById(id);
+  el.value=S[id]||'';
+  el.addEventListener('input',()=>{S[id]=el.value;save();renderBuilder()});
+});
+function renderBuilder(){
+  const g=id=>(S[id]||'').trim();
+  const parts=[g('b_rol')&&('Actúa como '+g('b_rol').replace(/^act[uú]a como\s*/i,'')+'.'),g('b_contexto'),g('b_tarea'),g('b_formato')&&('Formato: '+g('b_formato')),g('b_limites')&&('Ten en cuenta: '+g('b_limites'))].filter(Boolean);
+  document.getElementById('b_out').innerHTML=parts.length?esc(parts.join('\n')):'<span style="opacity:.6">Tu prompt aparecerá aquí a medida que llenes las piezas.</span>';
+}
+
+/* ---------- missions ---------- */
+const MISSIONS=[
+ {L:'G',n:'Misión 0',t:'Gestión del reto',min:10,goal:'Elegir el problema, repartir roles y preparar el contexto para la IA.',
+  steps:[
+   ['Todos','Cada integrante escribe 3 problemas que vive en el colegio, el barrio o la casa (pestaña Inicio).'],
+   ['Presentador','El equipo elige UNO: el que más gente sufre y que ustedes podrían ayudar a resolver.'],
+   ['Todos','Repartan los 4 roles y escriban el nombre del equipo.'],
+   ['Diseñador','Llenen la ficha de contexto (pestaña Contexto).'],
+   ['Operador','Abran un chat nuevo en la IA y peguen la ficha como primer mensaje.']],
+  prompts:[], out:'m0', outLabel:'¿Por qué eligieron este problema?'},
+ {L:'E',n:'Misión 1',t:'Exploración',min:15,goal:'Entender a fondo el problema antes de buscar soluciones.',
+  steps:[
+   ['Operador','Peguen el prompt A y lean la respuesta en voz alta.'],
+   ['Verificador','Marquen cuáles causas han visto con sus propios ojos y cuáles son solo suposiciones de la IA.'],
+   ['Todos','Respondan entre ustedes las preguntas que propuso la IA (ustedes también son usuarios).'],
+   ['Diseñador','Escriban el problema en una frase con el formato de abajo.']],
+  prompts:[
+   {t:'A · Entender el problema',p:()=>`Actúa como un investigador social que conoce la realidad de los colegios en ${f('lugar','ciudad')}. Ayúdanos a entender este problema: "${f('problema','problema')}". Dame:
+1) 5 posibles causas.
+2) Quiénes son los más afectados y cómo se sienten.
+3) 5 preguntas que deberíamos hacerle a personas reales para comprobar si el problema es tan grave como creemos.
+Responde en lenguaje sencillo y en máximo 200 palabras.`},
+   {t:'B · Lo que no estamos viendo',p:()=>`¿Qué estamos suponiendo sin comprobar sobre este problema? Nombra 3 suposiciones nuestras que podrían estar equivocadas y cómo podríamos verificarlas hoy mismo en el colegio.`}],
+  check:'¿Cuáles de estas causas son reales en nuestro colegio? ¿Hay alguna que la IA inventó o que no aplica aquí?',
+  out:'m1', outLabel:'El problema en una frase: [Persona] necesita [algo] porque [descubrimiento]'},
+ {L:'N',n:'Misión 2',t:'Nuevas ideas',min:15,goal:'Generar muchas ideas, con y sin IA, y elegir la mejor con criterios claros.',
+  steps:[
+   ['Todos','Primero SIN IA: cada uno escribe 1 idea propia en 2 minutos.'],
+   ['Operador','Peguen el prompt A para ampliar las opciones.'],
+   ['Operador','Peguen el prompt B con sus ideas + las de la IA para evaluarlas.'],
+   ['Verificador','Revisen si la puntuación tiene sentido. Ustedes pueden cambiarla.'],
+   ['Todos','Elijan una idea y escríbanla en la ficha de contexto (Idea elegida).']],
+  prompts:[
+   {t:'A · Ampliar ideas',p:()=>`Actúa como un mentor de emprendimiento juvenil. Nuestro problema: "${f('problema','problema')}". Afecta a: ${f('cliente','cliente')}.
+Propón 8 soluciones distintas que estudiantes de colegio puedan empezar con ${f('limites','nuestro presupuesto')}. Incluye al menos una idea digital, una de servicio y una de producto físico.
+Para cada una: nombre, cómo funciona (1 línea) y por qué la usaría el cliente. Usa una tabla.`},
+   {t:'B · Evaluar y elegir',p:()=>`Estas son nuestras ideas: [pega aquí sus ideas propias y las que más les gustaron de la IA].
+Evalúa cada una de 1 a 5 en: impacto (cuánto ayuda), facilidad (qué tan fácil es para nosotros) y costo (5 = muy barato). Muestra una tabla con la suma y explica en una línea la mejor puntuada. Sé honesto, no nos des la razón por darla.`}],
+  check:'¿La idea mejor puntuada resuelve el problema de la frase de la Misión 1? ¿La podemos hacer nosotros?',
+  out:'m2', outLabel:'Idea elegida y por qué'},
+ {L:'I',n:'Misión 3',t:'Invención',min:25,goal:'Darle forma a la idea con el lienzo, revisar los números y probarla con un cliente simulado.',
+  steps:[
+   ['Operador','Prompt A: borrador del lienzo. El diseñador lo pasa a la pestaña Lienzo con sus propias palabras.'],
+   ['Operador','Prompt B: hagan las cuentas. El verificador las revisa con calculadora.'],
+   ['Presentador','Prompt C: respondan las preguntas del cliente simulado como si fuera real.'],
+   ['Diseñador','Prompt D: elijan nombre y slogan. Dibujen el logo en papel.'],
+   ['Todos','Escriban en el bloque 6 del lienzo qué cambiaron después de la entrevista.']],
+  prompts:[
+   {t:'A · Borrador del lienzo',p:()=>`Nuestra idea elegida es: "${f('solucion','idea elegida')}". Ayúdanos a completar un lienzo de negocio con 6 partes: problema, cliente, solución, cómo ganamos dinero, qué nos hace diferentes y riesgos. Sé realista para estudiantes de colegio en ${f('lugar','ciudad')}. Si te falta información, haznos máximo 2 preguntas antes de responder.`},
+   {t:'B · Los números',p:()=>`Queremos ofrecer: "${f('solucion','idea elegida')}". Para hacerlo necesitamos: [materiales o gastos con su precio aproximado].
+Calcula paso a paso: costo por unidad, un precio de venta justo para ${f('cliente','nuestros clientes')} y cuántas unidades debemos vender para recuperar lo invertido. Muestra todas las operaciones para que podamos revisarlas.`},
+   {t:'C · Cliente simulado',p:()=>`Actúa como una persona real que forma parte de este grupo: ${f('cliente','cliente')}. Eres algo escéptico y no te convences fácil.
+Te vamos a presentar nuestra idea: "${f('solucion','idea elegida')}".
+Haznos 5 preguntas difíciles, UNA A LA VEZ, y espera nuestra respuesta antes de seguir. Al final dinos: ¿la usarías o comprarías?, ¿cuánto pagarías? y ¿qué cambiarías?`},
+   {t:'D · Nombre y slogan',p:()=>`Propón 8 nombres cortos y fáciles de recordar y 4 slogans para esta idea: "${f('solucion','idea elegida')}", pensados para ${f('cliente','nuestros clientes')}. Evita nombres de marcas que ya existan.`}],
+  check:'¿Las cuentas dan bien con la calculadora? ¿El precio es algo que un estudiante realmente pagaría?',
+  out:'m3', outLabel:'¿Qué cambió en la idea después de hablar con el cliente simulado?'},
+ {L:'A',n:'Misión 4',t:'Amplía e implementa',min:10,goal:'Preparar un pitch de 1 minuto, ponerlo a prueba y pensar cómo crecer.',
+  steps:[
+   ['Presentador','Escriban el pitch en la pestaña Pitch (6 partes).'],
+   ['Operador','Prompt A: un inversionista exigente critica el pitch. Ajústenlo.'],
+   ['Todos','Prompt B: piensen cómo crecería la idea.'],
+   ['Presentador','Ensayen con el cronómetro de 60 segundos al menos 2 veces.']],
+  prompts:[
+   {t:'A · Inversionista exigente',p:()=>`Actúa como un inversionista exigente de un concurso de emprendimiento juvenil. Este es nuestro pitch de 1 minuto:
+"${pitchText()||'[pega aquí el pitch]'}"
+Dame 3 críticas concretas, 1 mejora para que sea más convincente y la pregunta más difícil que nos harías. No reescribas todo el pitch: queremos mejorarlo nosotros.`},
+   {t:'B · Pensar en grande',p:()=>`Si "${f('solucion','idea elegida')}" funciona en nuestro colegio, ¿cómo podríamos llevarla a otros colegios de ${f('lugar','nuestra ciudad')} en un año? Dame 3 pasos concretos y un riesgo para cada uno.`}],
+  check:'¿El pitch cabe en 60 segundos? ¿Cualquier persona entiende el problema en los primeros 15 segundos?',
+  out:'m4', outLabel:'La pregunta difícil del inversionista y cómo la responderíamos'}
+];
+
+function renderMissions(){
+  const box=document.getElementById('missionList');
+  box.innerHTML=MISSIONS.map((m,i)=>`
+   <div class="mission">
+     <div class="mission-head"><div class="L">${m.L}</div><div><div class="kicker" style="color:var(--blue)">${m.n} · ${m.min} minutos</div><h2>${m.t}</h2></div>
+     <div style="margin-left:auto"><button class="btn blue" onclick="setTimer(${m.min*60},true,'${m.n}')">Cronómetro ${m.min}′</button></div></div>
+     <p><b>Objetivo:</b> ${m.goal}</p>
+     <ol class="steps">${m.steps.map(s=>`<li><span class="who">${s[0]}</span>${s[1]}</li>`).join('')}</ol>
+     ${m.prompts.map((p,j)=>`<h3 style="margin-top:14px">Prompt ${p.t}</h3><pre class="prompt" id="mp_${i}_${j}"></pre><div class="copybar"><button class="btn" onclick="copyText(MISSIONS[${i}].prompts[${j}].p())">Copiar prompt</button></div>`).join('')}
+     ${i===0?`<div class="row" style="margin:10px 0"><button class="btn" onclick="copyText(fichaText())">Copiar ficha de contexto</button><button class="btn ghost" onclick="showTab('contexto')">Ir a la ficha</button></div>`:''}
+     ${m.check?`<div class="check"><b>Verificador:</b> ${m.check}</div>`:''}
+     <label>Entregable: ${m.outLabel}</label>
+     <textarea data-k="${m.out}"></textarea>
+   </div>`).join('');
+}
+
+/* ---------- pitch ---------- */
+function pitchText(){
+  return ['p_gancho','p_problema','p_solucion','p_dinero','p_nosotros','p_cierre'].map(v).filter(Boolean).join(' ');
+}
+
+/* ---------- refresh ---------- */
+function refreshAll(){
+  document.getElementById('teamPill').textContent='Equipo: '+(v('equipo')||'sin nombre');
+  document.getElementById('fichaOut').innerHTML=highlight(fichaText());
+  MISSIONS.forEach((m,i)=>m.prompts.forEach((p,j)=>{const el=document.getElementById('mp_'+i+'_'+j);if(el)el.innerHTML=highlight(p.p())}));
+  const pt=pitchText();
+  document.getElementById('pitchOut').innerHTML=pt?esc(pt)+`<br><br><span style="opacity:.7">≈ ${pt.split(/\s+/).length} palabras · ideal: 120–150 para 1 minuto</span>`:'<span style="opacity:.6">Su pitch aparecerá aquí.</span>';
+  renderBuilder();
+}
+
+/* ---------- presentation ---------- */
+const CELLS=[['c_problema','Problema'],['c_cliente','Cliente'],['c_solucion','Solución'],['c_dinero','Cómo ganamos dinero'],['c_diferente','Qué nos hace diferentes'],['c_prueba','Lo que aprendimos al probar']];
+function openPresent(){
+  document.getElementById('prName').textContent=v('nombre')||v('equipo')||'Nuestro emprendimiento';
+  document.getElementById('prSlogan').textContent=v('slogan');
+  document.getElementById('prCanvas').innerHTML=CELLS.map((c,i)=>`<div class="cell"><h3><span class="n">${i+1}</span>${c[1]}</h3><p>${esc(v(c[0])||'—')}</p></div>`).join('');
+  document.getElementById('present').classList.add('on');
+}
+function closePresent(){document.getElementById('present').classList.remove('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePresent()});
+
+/* ---------- backup ---------- */
+function downloadBackup(){
+  const L=[];
+  L.push('EMPRENDE CON IA · Respaldo del equipo '+(v('equipo')||''));
+  L.push('Integrantes: '+v('integrantes'));L.push('');
+  L.push('== FICHA DE CONTEXTO ==');L.push(fichaText());L.push('');
+  L.push('== LLUVIA DE PROBLEMAS ==');L.push(v('lluvia'));L.push('');
+  MISSIONS.forEach(m=>{L.push('== '+m.n+' · '+m.t+' ==');L.push(m.outLabel+':');L.push(v(m.out));L.push('')});
+  L.push('== LIENZO: '+(v('nombre')||'')+' ==');L.push('Slogan: '+v('slogan'));
+  CELLS.forEach(c=>L.push(c[1]+': '+v(c[0])));L.push('');
+  L.push('== PITCH ==');L.push(pitchText());
+  const blob=new Blob([L.join('\n')],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='Emprende con IA - '+((v('equipo')||'equipo').replace(/[^\wáéíóúñÁÉÍÓÚÑ -]/g,''))+'.txt';
+  document.body.appendChild(a);a.click();a.remove();
+}
+function resetAll(){
+  if(!window.confirm('¿Borrar todo lo que escribió este equipo en este computador?'))return;
+  S={};save();document.querySelectorAll('[data-k]').forEach(el=>el.value='');
+  ['b_rol','b_contexto','b_tarea','b_formato','b_limites'].forEach(id=>document.getElementById(id).value='');
+  refreshAll();toast('Listo, todo borrado');
+}
+
+/* ---------- timer ---------- */
+let remain=600,lastSet=600,tick=null;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function drawT(){document.getElementById('tClock').textContent=fmt(remain)}
+function setTimer(sec,start,label){
+  clearInterval(tick);tick=null;remain=lastSet=sec;
+  document.getElementById('timer').classList.remove('done','min');
+  document.getElementById('tStart').textContent='Iniciar';
+  document.getElementById('tLabel').textContent=label||'Cronómetro';
+  drawT();if(start)toggleTimer();
+}
+function toggleTimer(){
+  const b=document.getElementById('tStart');
+  if(tick){clearInterval(tick);tick=null;b.textContent='Seguir';return}
+  if(remain<=0)remain=lastSet;
+  document.getElementById('timer').classList.remove('done');
+  b.textContent='Pausar';
+  tick=setInterval(()=>{remain--;drawT();if(remain<=0){clearInterval(tick);tick=null;b.textContent='Iniciar';document.getElementById('timer').classList.add('done');beep()}},1000);
+}
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)();[0,0.35,0.7].forEach(t=>{const o=c.createOscillator();o.frequency.value=880;o.connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+0.2)})}catch(e){}}
+
+/* ---------- init ---------- */
+renderMissions();
+bindFields();
+refreshAll();
+drawT();
+</script>
+</body>
+</html>
